@@ -490,6 +490,10 @@ pre.report { white-space: pre-wrap; background: var(--bg-2); border: 1px solid v
   .main { height: 100dvh; }
   .content { padding: 4px 14px calc(var(--nav-h) + 28px + env(safe-area-inset-bottom)); }
   .topbar { padding: calc(10px + env(safe-area-inset-top)) 14px 10px; gap: 8px; }
+  /* Bandeau en haut : il passe sous la barre d'état de l'iPhone (écran d'accueil). Il porte alors la marge de sécurité,
+     et la barre de titre n'ajoute plus la sienne. */
+  .demo-banner { padding: calc(8px + env(safe-area-inset-top)) 14px 8px; text-align: left; }
+  .main:has(.demo-banner) .topbar { padding-top: 10px; }
   .topbar h1 { font-size: 19px; }
   .topbar .subtitle { font-size: 11.5px; }
   .sync-chip { padding: 8px; }
