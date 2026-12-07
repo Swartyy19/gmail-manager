@@ -68,6 +68,10 @@ export async function render(root, app) {
               onclick: () => authorize(app, account.email, role) }, 'Accorder') : null);
         }))),
       h('div', { class: 'row' },
+        isStandalone && active && state.active?.auth_expired ? h('button', { class: 'btn sm primary', onclick: async e => {
+          e.currentTarget.disabled = true;
+          try { await api('/api/accounts/renew', { method: 'POST' }); } catch (error) { handleError(error); e.currentTarget.disabled = false; }
+        } }, icon('key'), 'Renouveler la session') : null,
         !active ? h('button', { class: 'btn sm', onclick: async () => {
           try { await api('/api/accounts/select', { method: 'POST', body: { email: account.email } }); await app.refreshState(); app.rerender(); }
           catch (error) { handleError(error); }
